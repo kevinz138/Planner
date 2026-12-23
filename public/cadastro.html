@@ -18,10 +18,12 @@
             Meu Norte
         </a>
         <nav>
-            <a href="index.html">⌂ Início</a>
-            <a href="login.html">→ Entrar</a>
-            <a class="ativo menu-botao" href="cadastro.html">Criar conta grátis →</a>
+            <a href="index.html"><span class="icone icone-inicio"></span> Início</a>
         </nav>
+        <div class="menu-acoes">
+            <a class="botao-menu" href="login.html"><span class="icone icone-entrar"></span> Entrar</a>
+            <a class="botao-menu botao-menu-principal" href="cadastro.html">Criar conta grátis</a>
+        </div>
     </header>
 
     <main>
@@ -44,7 +46,13 @@
                     <label for="ipt_senha">Senha</label>
                     <div class="campo-senha">
                         <input type="password" id="ipt_senha" placeholder="Crie uma senha">
-                        <button class="mostrar-senha" type="button" data-alvo="ipt_senha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button>
+                        <button class="mostrar-senha" type="button" data-alvo="ipt_senha"
+                            aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                                <circle cx="12" cy="12" r="3" />
+                                <line class="risco" x1="3" y1="3" x2="21" y2="21" />
+                            </svg></button>
                     </div>
                 </div>
 
@@ -60,7 +68,13 @@
                     <label for="ipt_confirmar">Confirmar senha</label>
                     <div class="campo-senha">
                         <input type="password" id="ipt_confirmar" placeholder="Repita a senha">
-                        <button class="mostrar-senha" type="button" data-alvo="ipt_confirmar" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button>
+                        <button class="mostrar-senha" type="button" data-alvo="ipt_confirmar"
+                            aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                                <circle cx="12" cy="12" r="3" />
+                                <line class="risco" x1="3" y1="3" x2="21" y2="21" />
+                            </svg></button>
                     </div>
                     <!-- Tire o "hidden" para mostrar o erro -->
                     <p class="mensagem-erro" id="erro_confirmar" hidden>As senhas não coincidem</p>
