@@ -11,8 +11,8 @@ function autenticar(email, senha) {
 }
 
 function cadastrar(nome, email, senha) {
-    var instrucaoSql = `INSERT INTO usuario (nome, email, senha, fk_empresa) VALUES (?, ?, ?);`;
-    return database.executar(instrucaoSql);
+    var instrucaoSql = `INSERT INTO usuario (nome, email, senha) VALUES (?, ?, ?);`;
+    return database.executar(instrucaoSql, [nome, email, senha]);
 }
 
 module.exports = {

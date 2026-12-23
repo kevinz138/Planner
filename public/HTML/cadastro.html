@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | Meu Norte</title>
+    <link rel="stylesheet" href="../css/variaveis.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/svg+xml" href="../img/logo.svg">
+</head>
+
+<body>
+    <header class="menu">
+        <a class="logo" href="index.html">
+            <img class="logo-img" src="../img/logo.svg" alt="Logo Meu Norte">
+            Meu Norte
+        </a>
+        <nav>
+            <a href="index.html"><span class="icone icone-inicio"></span> Início</a>
+        </nav>
+        <div class="menu-acoes">
+            <a class="botao-menu" href="login.html"><span class="icone icone-entrar"></span> Entrar</a>
+            <a class="botao-menu botao-menu-principal" href="cadastro.html">Criar conta grátis</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="cartao cartao-login">
+            <h1>Criar conta</h1>
+            <p class="subtitulo">Comece a organizar seu dinheiro hoje.</p>
+
+            <form action="login.html">
+                <div class="campo">
+                    <label for="ipt_nome">Nome</label>
+                    <input type="text" id="ipt_nome" placeholder="Seu nome">
+                </div>
+
+                <div class="campo">
+                    <label for="ipt_email">E-mail</label>
+                    <input type="email" id="ipt_email" placeholder="voce@email.com">
+                </div>
+
+                <div class="campo">
+                    <label for="ipt_senha">Senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="ipt_senha" placeholder="Crie uma senha">
+                        <button class="mostrar-senha" type="button" data-alvo="ipt_senha"
+                            aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                                <circle cx="12" cy="12" r="3" />
+                                <line class="risco" x1="3" y1="3" x2="21" y2="21" />
+                            </svg></button>
+                    </div>
+                </div>
+
+                <ul class="regras">
+                    <li id="regraTamanho">Mínimo de 8 caracteres</li>
+                    <li id="regraMaiuscula">Uma letra maiúscula e uma minúscula</li>
+                    <li id="regraNumero">Um número</li>
+                    <li id="regraEspecial">Um caractere especial: ! @ # $ % & * ?</li>
+                </ul>
+
+                <div class="campo">
+                    <label for="ipt_confirmar">Confirmar senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="ipt_confirmar" placeholder="Repita a senha">
+                        <button class="mostrar-senha" type="button" data-alvo="ipt_confirmar"
+                            aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                                <circle cx="12" cy="12" r="3" />
+                                <line class="risco" x1="3" y1="3" x2="21" y2="21" />
+                            </svg></button>
+                    </div>
+                </div>
+
+                <button class="botao botao-largo" type="button" onclick="cadastrar()">Cadastrar</button>
+            </form>
+            <div id="cardErro" class="cardErro">
+                <span class="mensagem_erro" id="erro_confirmar"></span>
+            </div>
+
+            <p class="rodape-cartao">Já tem conta? <a href="login.html">Entrar</a></p>
+        </div>
+    </main>
+
+    <script src="js/senha.js"></script>
+</body>
+
+</html>
+
+<script>
+    function verificarSenha(senhaVar) {
+        var temNumero = false;
+        var temEspecial = false;
+
+        for (var i = 0; i < senhaVar.length; i++) {
+            if (senhaVar[i] >= `0` && senhaVar[i] <= `9`) {
+                temNumero = true;
+            }
+            if ("!@#$%&*?".indexOf(senhaVar[i]) != -1) {
+                temEspecial = true;
+            }
+        }
+
+        return {
+            tamanho: senhaVar.length >= 8,
+            maiuscula: senhaVar != senhaVar.toLowerCase(),
+            minuscula: senhaVar != senhaVar.toUpperCase(),
+            numero: temNumero,
+            especial: temEspecial
+        };
+    }
+
+    function marcar(elemento, ok) {
+        if (ok) {
+            elemento.classList.add("valido");
+        } else {
+            elemento.classList.remove("valido")
+        }
+    }
+
+    function validarCampos() {
+        var emailVar = ipt_email.value;
+        var regras = verificarSenha(ipt_senha.value);
+
+        marcar(nome, nome.value.trim().length >= 2);
+        marcar(email, emailVar.indexOf("@") > 0 && emailVar.indexOf(".") > emailVar.indexOf("@") + 1 && emailVar.indexOf(" ") == -1 && !emailVar.endsWith("."));
+
+        marcar(regraTamanho, regras.tamanho);
+        marcar(regraMaiuscula, regras.maiuscula && regras.minuscula);
+        marcar(regraNumero, regras.numero);
+        marcar(regraEspecial, regras.especial);
+
+        marcar(senha, regras.tamanho && regras.maiuscula && regras.minuscula && regras.numero && regras.especial);
+    }
+
+    function cadastrar() {
+        var nomeVar = ipt_nome.value;
+        var emailVar = ipt_email.value;
+        var senhaVar = ipt_senha.value;
+        var confirmarVar = ipt_confirmar.value;
+
+        var regras = verificarSenha(senhaVar);
+        var temMaiuscula = regras.maiuscula;
+        var temMinuscula = regras.minuscula;
+        var temNumero = regras.numero;
+        var temEspecial = regras.especial;
+
+        if (nomeVar == `` || emailVar == `` || senhaVar == `` || confirmarVar == ``) {
+            erro_confirmar.innerHTML = "Não pode haver nenhum campo em branco.";
+        } else if (emailVar.indexOf("@") == -1 || emailVar.indexOf(".") == -1) {
+            erro_confirmar.innerHTML = "Digite um e-mail válido.";
+        } else if (senhaVar.length < 8) {
+            erro_confirmar.innerHTML = "A senha precisa ter no mínimo 8 caracteres.";
+        } else if (!temMaiuscula) {
+            erro_confirmar.innerHTML = "A senha precisa ter uma letra maiúscula.";
+        } else if (!temMinuscula) {
+            erro_confirmar.innerHTML = "A senha precisa ter uma letra minúscula.";
+        } else if (!temNumero) {
+            erro_confirmar.innerHTML = "A senha precisa ter um número.";
+        } else if (!temEspecial) {
+            erro_confirmar.innerHTML = "A senha precisa ter um caractere especial (! @ # $ % & * ?).";
+        } else if (confirmarVar != senhaVar) {
+            erro_confirmar.innerHTML = "As senhas precisam ser iguais!";
+        } else {
+            fetch("/usuarios/cadastrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    nomeServer: nomeVar,
+                    emailServer: emailVar,
+                    senhaServer: senhaVar,
+                }),
+            })
+                .then(function(resposta) {
+                    if (resposta.ok) {
+                        erro_confirmar.innerHTML = "Cadastro realizado com sucesso! Redirecionando para o login...";
+
+                        setTimeout(function () {
+                            window.location = "/login.html";
+                        }, 2000);
+                    } else {
+                        erro_confirmar.innerHTML = "Não foi possível cadastrar. Esse email pode já estar em uso."
+                    }
+                })
+                .catch(function(erro) {
+                    console.log(`#ERRO: ${erro}`);
+                    erro_confirmar.innerHTML = "Não foi possivel conectar ao servidor."
+                })
+        }
+
+        return false
+    }
+</script>
