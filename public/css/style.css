@@ -1,0 +1,890 @@
+/* ==========================================================
+   STYLE - estilos gerais do Meu Norte
+   (as cores vêm de variaveis.css e o menu vem de header.css)
+
+   Índice:
+   1. Base
+   2. Conteúdo e títulos
+   3. Cartões e grades
+   4. Botões
+   5. Formulários
+   6. Tabelas
+   7. Cores de valores
+   8. Barras de progresso
+   9. Gráficos (rosca, barras, linha)
+   10. Página Início
+   11. Cadastro e Login
+   12. Metas
+   13. Responsivo
+   ========================================================== */
+
+/* ---------- 1. Base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte);
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+a {
+    color: var(--azul);
+    text-decoration: none;
+}
+
+/* ---------- 2. Conteúdo e títulos ---------- */
+main {
+    margin-left: var(--largura-menu);
+    padding: 40px var(--espaco);
+}
+
+.conteudo {
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+}
+
+.topo-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--espaco);
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.subtitulo {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    margin-top: 4px;
+}
+
+.etiqueta-pagina {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--azul);
+    margin-bottom: 2px;
+}
+
+.linha-ola {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ---------- 3. Cartões e grades ---------- */
+.cartao {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 20px;
+}
+
+.grade {
+    display: grid;
+    gap: var(--espaco);
+    margin-bottom: var(--espaco);
+}
+
+.grade-4 { grid-template-columns: repeat(4, 1fr); }
+.grade-3 { grid-template-columns: repeat(3, 1fr); }
+.grade-2 { grid-template-columns: 1fr 1fr; }
+.grade-70-30 { grid-template-columns: 2fr 1fr; align-items: start; }
+
+/* Cartão de resumo do Painel */
+.resumo .nome {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+    margin-bottom: 14px;
+}
+
+.resumo .valor {
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ---------- 4. Botões ---------- */
+.botao {
+    display: inline-block;
+    height: 42px;
+    padding: 0 18px;
+    line-height: 40px;
+    border: 1px solid var(--azul);
+    border-radius: 8px;
+    background-color: var(--azul);
+    color: var(--texto-sobre-azul);
+    font-family: var(--fonte);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+
+.botao:hover {
+    opacity: 0.9;
+}
+
+.botao-secundario {
+    background-color: transparent;
+    border-color: var(--borda);
+    color: var(--texto);
+}
+
+.botao-largo {
+    width: 100%;
+}
+
+.botao-desativado {
+    width: 100%;
+    background-color: transparent;
+    border-color: var(--borda);
+    color: var(--texto-secundario);
+    cursor: not-allowed;
+    font-weight: 500;
+}
+
+.botao-desativado:hover {
+    opacity: 1;
+}
+
+/* Entrada / Saída */
+.tipo-lancamento {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.botao-entrada,
+.botao-saida {
+    padding: 8px 14px;
+    background-color: transparent;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-family: var(--fonte);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-entrada { color: var(--verde); }
+.botao-saida { color: var(--vermelho); }
+.botao-entrada.ativo { border-color: var(--verde); }
+.botao-saida.ativo { border-color: var(--vermelho); }
+
+/* Links de texto (Editar / Excluir) */
+.acao {
+    background: none;
+    border: none;
+    font-family: var(--fonte);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--azul);
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.acao-excluir {
+    color: var(--vermelho);
+    margin-right: 0;
+}
+
+/* ---------- 5. Formulários ---------- */
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    color: var(--texto);
+    font-family: var(--fonte);
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--azul);
+}
+
+input::placeholder {
+    color: var(--texto-secundario);
+}
+
+.campo {
+    margin-bottom: 16px;
+}
+
+.linha-campos {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.col-3 { grid-template-columns: repeat(3, 1fr); }
+.col-4 { grid-template-columns: repeat(4, 1fr); }
+.col-form-lancamento { grid-template-columns: 1fr 2fr 1.4fr 1.2fr auto; align-items: end; margin-bottom: 0; }
+
+.mensagem-erro {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--vermelho);
+}
+
+.regras {
+    list-style: none;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.regras li {
+    margin-bottom: 4px;
+}
+
+.regras li.ok {
+    color: var(--verde);
+}
+
+/* ---------- 6. Tabelas ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    text-align: left;
+    padding: 10px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+    border-bottom: 1px solid var(--borda);
+}
+
+td.direita {
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px 6px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--texto-secundario);
+}
+
+td.descricao {
+    color: var(--texto);
+    font-weight: 700;
+}
+
+th.direita,
+td.direita {
+    text-align: right;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.cabecalho-cartao {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.total-mes {
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borda);
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.total-mes span {
+    margin-right: 14px;
+}
+
+/* ---------- 7. Cores de valores ---------- */
+.positivo { color: var(--verde); }
+.negativo { color: var(--vermelho); }
+.azul { color: var(--azul); }
+.dourado { color: var(--dourado); }
+
+/* ---------- 8. Barras de progresso ---------- */
+.item-barra {
+    margin-bottom: 16px;
+}
+
+.item-barra .linha-texto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.barra-fundo {
+    height: 8px;
+    background-color: var(--fundo);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.barra-meta,
+.barra-gasto {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.barra-meta { background-color: var(--dourado); }
+.barra-gasto { background-color: var(--vermelho); }
+
+/* ---------- 9. Gráficos ---------- */
+/* Rosca (feita só com CSS) */
+.grafico-rosca {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 16px;
+}
+
+.rosca {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Painel: Moradia 35, Alimentação 25, Transporte 15, Lazer 15, Outros 10 */
+.rosca-gastos {
+    background: conic-gradient(
+        var(--azul) 0% 35%,
+        var(--roxo) 35% 60%,
+        var(--verde) 60% 75%,
+        var(--laranja) 75% 90%,
+        var(--cinza) 90% 100%
+    );
+}
+
+/* Guardar: Conta corrente, Poupança, Investimento, Vale-alimentação */
+.rosca-contas {
+    background: conic-gradient(
+        var(--azul) 0% 14.8%,
+        var(--roxo) 14.8% 40.6%,
+        var(--dourado) 40.6% 96.8%,
+        var(--cinza) 96.8% 100%
+    );
+}
+
+.rosca .miolo {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background-color: var(--cartao);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.rosca .miolo small {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--texto-secundario);
+}
+
+.legenda {
+    list-style: none;
+    flex: 1;
+    font-size: 13px;
+}
+
+.legenda li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: var(--texto-secundario);
+}
+
+.legenda li span.nome::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    background-color: var(--cor, var(--cinza));
+}
+
+.legenda li strong {
+    color: var(--texto);
+}
+
+.c-azul { --cor: var(--azul); }
+.c-roxo { --cor: var(--roxo); }
+.c-verde { --cor: var(--verde); }
+.c-laranja { --cor: var(--laranja); }
+.c-cinza { --cor: var(--cinza); }
+.c-dourado { --cor: var(--dourado); }
+
+/* Barras Entradas x Saídas */
+.legenda-barras {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin: 12px 0;
+}
+
+.legenda-barras .quadrado {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+}
+
+.grafico-barras {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 140px;
+    border-bottom: 1px solid var(--borda);
+    padding: 0 4px;
+}
+
+.grupo-barras {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+}
+
+.par-barras {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 100%;
+}
+
+.barra-entrada,
+.barra-saida {
+    width: 16px;
+    border-radius: 2px 2px 0 0;
+}
+
+.barra-entrada { background-color: var(--verde); }
+.barra-saida { background-color: var(--vermelho); }
+
+.meses {
+    display: flex;
+    justify-content: space-around;
+    font-size: 11px;
+    color: var(--texto-secundario);
+    margin-top: 6px;
+}
+
+/* Linha (simulador) */
+.grafico-linha {
+    width: 100%;
+    height: 220px;
+    margin-top: 12px;
+}
+
+.legenda-linha {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+.nota {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+/* ---------- 10. Página Início ---------- */
+.hero {
+    text-align: center;
+    padding: 20px 0 50px 0;
+}
+
+.selo {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--azul);
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: 56px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 520px;
+    margin: 0 auto 28px auto;
+    font-size: 18px;
+    color: var(--texto-secundario);
+}
+
+.cartao-destaque h2 {
+    margin: 14px 0 8px 0;
+}
+
+.cartao-destaque p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.icone-cartao {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    color: var(--azul);
+    font-size: 16px;
+}
+
+.como-funciona {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.como-funciona h2 {
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+.passos {
+    display: flex;
+    justify-content: space-around;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.passo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.numero-passo {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--azul);
+    color: var(--texto-sobre-azul);
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+.rodape {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borda);
+    text-align: center;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+/* ---------- 11. Cadastro e Login ---------- */
+.cartao-login {
+    max-width: 420px;
+    margin: 40px auto 0 auto;
+    padding: 32px;
+}
+
+.cartao-login h1 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.cartao-login .subtitulo {
+    margin-bottom: 24px;
+}
+
+.cartao-login .rodape-cartao {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.campo-senha {
+    position: relative;
+}
+
+.mostrar-senha {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    background: none;
+    border: none;
+    color: var(--texto-secundario);
+    cursor: pointer;
+}
+
+.mostrar-senha:hover {
+    color: var(--azul);
+}
+
+/* o risco sobre o olho só aparece quando a senha está visível */
+.mostrar-senha .risco {
+    display: none;
+}
+
+.mostrar-senha.visivel {
+    color: var(--azul);
+}
+
+.mostrar-senha.visivel .risco {
+    display: block;
+}
+
+.campo-senha input {
+    padding-right: 42px;
+}
+
+/* ---------- 12. Metas ---------- */
+.meta {
+    display: flex;
+    flex-direction: column;
+}
+
+.meta .tipo {
+    align-self: flex-start;
+    padding: 3px 8px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background-color: var(--fundo);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--dourado);
+    margin-bottom: 12px;
+}
+
+.meta h2 {
+    font-size: 16px;
+}
+
+.meta .guardado {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dourado);
+    margin-top: 12px;
+}
+
+.meta .de {
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-bottom: 14px;
+}
+
+.meta .progresso-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin: 12px 0;
+}
+
+.meta .progresso-info strong {
+    color: var(--texto);
+}
+
+.meta .porcentagem {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dourado);
+    margin-bottom: 4px;
+}
+
+.sugestao {
+    padding: 10px 12px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dourado);
+    margin-bottom: 14px;
+}
+
+.detalhe-viagem {
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-bottom: 10px;
+}
+
+.botoes-meta {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.extra-viagem {
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--borda);
+}
+
+.extra-viagem .aviso {
+    font-size: 12px;
+    color: var(--texto-secundario);
+    margin-bottom: 12px;
+}
+
+/* Simulador */
+.resultado-simulador {
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+
+.resultado-simulador .linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.resultado-simulador .linha strong {
+    font-size: 15px;
+    color: var(--texto);
+}
+
+.resultado-simulador .total {
+    padding-top: 14px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto);
+    font-weight: 700;
+}
+
+.resultado-simulador .total strong {
+    font-size: 26px;
+    color: var(--dourado);
+}
+
+.resultado-simulador .linha strong.dourado {
+    color: var(--dourado);
+}
+
+.linha-total-contas {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borda);
+    font-weight: 700;
+}
+
+/* ---------- 13. Responsivo ---------- */
+@media (max-width: 1100px) {
+    .grade-4 { grid-template-columns: 1fr 1fr; }
+    .grade-3 { grid-template-columns: 1fr; }
+    .col-form-lancamento { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 850px) {
+    main {
+        margin-left: 0;
+        padding: 24px 16px;
+    }
+
+    .grade-2,
+    .grade-70-30,
+    .col-3,
+    .col-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .topo-pagina {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .grafico-rosca {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .legenda {
+        width: 100%;
+    }
+
+    /* tabelas largas rolam para o lado */
+    .tabela-rolagem {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 520px) {
+    .grade-4,
+    .col-form-lancamento {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | Meu Norte</title>
+    <link rel="stylesheet" href="css/variaveis.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+</head>
+
+<body>
+    <header class="menu">
+        <a class="logo" href="index.html">
+            <img class="logo-img" src="img/logo.svg" alt="Logo Meu Norte">
+            Meu Norte
+        </a>
+        <nav>
+            <a href="index.html">⌂ Início</a>
+            <a href="login.html">→ Entrar</a>
+            <a class="ativo menu-botao" href="cadastro.html">Criar conta grátis →</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="cartao cartao-login">
+            <h1>Criar conta</h1>
+            <p class="subtitulo">Comece a organizar seu dinheiro hoje.</p>
+
+            <form action="login.html">
+                <div class="campo">
+                    <label for="ipt_nome">Nome</label>
+                    <input type="text" id="ipt_nome" placeholder="Seu nome">
+                </div>
+
+                <div class="campo">
+                    <label for="ipt_email">E-mail</label>
+                    <input type="email" id="ipt_email" placeholder="voce@email.com">
+                </div>
+
+                <div class="campo">
+                    <label for="ipt_senha">Senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="ipt_senha" placeholder="Crie uma senha">
+                        <button class="mostrar-senha" type="button" data-alvo="ipt_senha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button>
+                    </div>
+                </div>
+
+                <!-- A classe "ok" deixa a regra verde (o JS vai colocar depois) -->
+                <ul class="regras">
+                    <li id="regra_tamanho">✓ Mínimo de 8 caracteres</li>
+                    <li id="regra_maiuscula">✓ Uma letra maiúscula</li>
+                    <li id="regra_numero">✓ Um número</li>
+                    <li id="regra_especial">✓ Um caractere especial</li>
+                </ul>
+
+                <div class="campo">
+                    <label for="ipt_confirmar">Confirmar senha</label>
+                    <div class="campo-senha">
+                        <input type="password" id="ipt_confirmar" placeholder="Repita a senha">
+                        <button class="mostrar-senha" type="button" data-alvo="ipt_confirmar" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button>
+                    </div>
+                    <!-- Tire o "hidden" para mostrar o erro -->
+                    <p class="mensagem-erro" id="erro_confirmar" hidden>As senhas não coincidem</p>
+                </div>
+
+                <button class="botao botao-largo" type="submit">Cadastrar</button>
+            </form>
+
+            <p class="rodape-cartao">Já tem conta? <a href="login.html">Entrar</a></p>
+        </div>
+    </main>
+
+    <script src="js/senha.js"></script>
+</body>
+
+</html>

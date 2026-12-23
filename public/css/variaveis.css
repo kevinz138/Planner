@@ -1,0 +1,38 @@
+/* ==========================================================
+   VARIÁVEIS - Meu Norte
+   Todas as cores e medidas do projeto ficam aqui.
+   Precisou de uma cor nova? Adicione aqui e use com var(--nome).
+   ========================================================== */
+
+:root {
+    /* Fundos */
+    --fundo: #0D1117;
+    --fundo-menu: #0A0E14;
+    --cartao: #161B22;
+    --borda: #30363D;
+
+    /* Textos */
+    --texto: #E6EDF3;
+    --texto-secundario: #8B949E;
+    --texto-sobre-azul: #0D1117;
+
+    /* Cores principais */
+    --azul: #58A6FF;      /* botões, links, item ativo */
+    --dourado: #FFD23F;   /* SÓ metas, investimentos e crescimento */
+    --verde: #2EA043;     /* receitas (com +) */
+    --vermelho: #F85149;  /* despesas (com −) */
+
+    /* Cores extras dos gráficos */
+    --roxo: #A78BFA;
+    --laranja: #E3955B;
+    --cinza: #8B949E;
+
+    /* Medidas */
+    --raio: 10px;
+    --espaco: 24px;
+    --largura-menu: 220px;
+    --largura-conteudo: 920px;
+
+    /* Fonte */
+    --fonte: 'Inter', Arial, Helvetica, sans-serif;
+}

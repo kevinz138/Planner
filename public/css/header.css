@@ -1,0 +1,133 @@
+/* ==========================================================
+   HEADER - menu lateral do Meu Norte
+   Usado em todas as páginas.
+   ========================================================== */
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--largura-menu);
+    background-color: var(--fundo-menu);
+    border-right: 1px solid var(--borda);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+/* Logo */
+.menu .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 6px 20px 6px;
+    border-bottom: 1px solid var(--borda);
+    margin-bottom: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.menu .logo-img {
+    width: 34px;
+    height: 34px;
+}
+
+/* Links */
+.menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.menu nav a,
+.menu .sair {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto-secundario);
+    text-decoration: none;
+}
+
+.menu nav a:hover,
+.menu .sair:hover {
+    color: var(--texto);
+}
+
+/* Página atual */
+.menu nav a.ativo {
+    background-color: var(--cartao);
+    border-color: var(--borda);
+    color: var(--azul);
+}
+
+/* Botão "Criar conta grátis" do menu (páginas públicas) */
+.menu nav a.menu-botao {
+    justify-content: center;
+    margin-top: 8px;
+    background-color: var(--azul);
+    color: var(--texto-sobre-azul);
+}
+
+.menu nav a.menu-botao:hover {
+    color: var(--texto-sobre-azul);
+    opacity: 0.9;
+}
+
+/* Sair fica embaixo */
+.menu .sair {
+    border-top: 1px solid var(--borda);
+    border-radius: 0;
+    padding-top: 16px;
+    margin-top: 8px;
+}
+
+/* ---------- Celular / tela pequena: menu vira barra no topo ---------- */
+@media (max-width: 850px) {
+    .menu {
+        position: static;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-right: none;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    .menu .logo {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding: 0;
+    }
+
+    .menu nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 4px;
+        flex: none;
+        order: 3;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .menu nav a {
+        padding: 8px 10px;
+    }
+
+    .menu .sair {
+        border-top: none;
+        padding: 8px 10px;
+        margin-top: 0;
+    }
+}

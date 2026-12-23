@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel | Meu Norte</title>
+    <link rel="stylesheet" href="../css/variaveis.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+</head>
+
+<body onload="validarSessao()">
+    <header class="menu">
+        <a class="logo" href="/HTML/painel.html">
+            <img class="logo-img" src="/img/logo.svg" alt="Logo Meu Norte">
+            Meu Norte
+        </a>
+        <nav>
+            <a class="ativo" href="../HTML/painel.html">▦ Painel</a>
+            <a href="../HTML/lancamentos.html">⇅ Lançamentos</a>
+            <a href="../HTML/metas.html">◉ Metas</a>
+            <a href="../HTML/guardar.html">$ Guardar</a>
+        </nav>
+        <a class="sair" href="#" onclick="limparSessao()">← Sair</a>
+    </header>
+
+    <main>
+        <div class="conteudo">
+
+            <div class="topo-pagina">
+                <div>
+                    <p class="etiqueta-pagina">Visão geral</p>
+                    <div class="linha-ola">
+                        <h1>Olá, <span id="spanNome"></span> 👋</h1>
+                        <span class="subtitulo" id="textoMes"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo (os valores vêm do banco) -->
+            <section class="grade grade-4">
+                <div class="cartao resumo">
+                    <p class="nome">Entrou</p>
+                    <p class="valor positivo" id="valorEntrou">R$ 0,00</p>
+                </div>
+                <div class="cartao resumo">
+                    <p class="nome">Saiu</p>
+                    <p class="valor negativo" id="valorSaiu">R$ 0,00</p>
+                </div>
+                <div class="cartao resumo">
+                    <p class="nome">Sobrou</p>
+                    <p class="valor azul" id="valorSobrou">R$ 0,00</p>
+                </div>
+                <div class="cartao resumo">
+                    <p class="nome">Guardado nas metas</p>
+                    <p class="valor dourado" id="valorGuardado">R$ 0,00</p>
+                </div>
+            </section>
+
+            <!-- Gráficos (Chart.js desenha dentro dos canvas) -->
+            <section class="grade grade-2">
+                <div class="cartao">
+                    <h2>Para onde foi o dinheiro</h2>
+                    <p class="subtitulo">Distribuição por categoria</p>
+                    <div class="area-grafico">
+                        <canvas id="graficoGastos"></canvas>
+                    </div>
+                </div>
+
+                <div class="cartao">
+                    <h2>Entradas x Saídas</h2>
+                    <p class="subtitulo">Comparativo dos últimos 6 meses</p>
+                    <div class="area-grafico">
+                        <canvas id="graficoEntradasSaidas"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Movimentações e metas -->
+            <section class="grade grade-70-30">
+                <div class="cartao">
+                    <div class="cabecalho-cartao">
+                        <h2>Últimas movimentações</h2>
+                        <a href="/HTML/lancamentos.html">Ver lançamentos →</a>
+                    </div>
+                    <div class="tabela-rolagem">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th>Categoria</th>
+                                    <th class="direita">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaMovimentacoes"></tbody>
+                        </table>
+                    </div>
+                    <p class="vazio" id="vazioMovimentacoes">Nenhuma movimentação ainda.</p>
+                </div>
+
+                <div class="cartao">
+                    <h2>Suas metas</h2>
+                    <p class="subtitulo" style="margin-bottom: 18px;">Acompanhe seu progresso</p>
+                    <div id="listaMetasPainel"></div>
+                    <p class="vazio" id="vazioMetasPainel">Você ainda não criou metas.</p>
+                    <a href="/HTML/metas.html">Ver todas →</a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="/js/util.js"></script>
+    <script src="/js/sessao.js"></script>
+</body>
+
+</html>

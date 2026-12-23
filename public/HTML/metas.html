@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metas | Meu Norte</title>
+    <link rel="stylesheet" href="../css/variaveis.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/svg+xml" href="/img/logo.svg">
+</head>
+
+<body onload="validarSessao()">
+    <header class="menu">
+        <a class="logo" href="/HTML/painel.html">
+            <img class="logo-img" src="/img/logo.svg" alt="Logo Meu Norte">
+            Meu Norte
+        </a>
+        <nav>
+            <a href="../HTML/painel.html">▦ Painel</a>
+            <a href="../HTML/lancamentos.html">⇅ Lançamentos</a>
+            <a class="ativo" href="../HTML/metas.html">◉ Metas</a>
+            <a href="../HTML/guardar.html">$ Guardar</a>
+        </nav>
+        <a class="sair" href="#" onclick="limparSessao()">← Sair</a>
+    </header>
+
+    <main>
+        <div class="conteudo">
+
+            <div class="topo-pagina">
+                <div>
+                    <h1>Metas</h1>
+                    <p class="subtitulo">Dê um destino ao dinheiro que você guarda.</p>
+                </div>
+                <button class="botao" id="botaoNovaMeta" type="button">+ Nova meta</button>
+            </div>
+
+            <!-- Os cartões de meta são criados pelo JS a partir do banco -->
+            <section class="grade grade-3" id="listaMetas"></section>
+            <p class="vazio" id="vazioMetas">Você ainda não criou nenhuma meta.</p>
+
+            <!-- Nova meta -->
+            <section class="cartao" id="cartaoNovaMeta">
+                <div class="cabecalho-cartao">
+                    <div>
+                        <h2>Nova meta</h2>
+                        <p class="subtitulo">Defina quanto deseja guardar e em quanto tempo.</p>
+                    </div>
+                    <a href="#" id="linkFecharMeta">Fechar</a>
+                </div>
+
+                <form id="formMeta">
+                    <div class="linha-campos col-3">
+                        <div>
+                            <label for="inputNomeMeta">Nome</label>
+                            <input type="text" id="inputNomeMeta" placeholder="Ex.: Minha próxima viagem" maxlength="60">
+                        </div>
+                        <div>
+                            <label for="selectTipoMeta">Tipo</label>
+                            <select id="selectTipoMeta">
+                                <option value="viagem">Viagem</option>
+                                <option value="casaPropria">Casa própria</option>
+                                <option value="estudos">Estudos</option>
+                                <option value="reserva">Reserva</option>
+                                <option value="outro" selected>Outro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="inputValorTotal">Valor total (R$)</label>
+                            <input type="number" id="inputValorTotal" placeholder="0" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="linha-campos col-3">
+                        <div>
+                            <label for="inputJaTenho">Quanto já tenho (R$)</label>
+                            <input type="number" id="inputJaTenho" placeholder="0" min="0" step="0.01">
+                        </div>
+                        <div>
+                            <label for="inputPrazo">Prazo em meses</label>
+                            <input type="number" id="inputPrazo" placeholder="12" min="1">
+                        </div>
+                    </div>
+
+                    <!-- Só aparece quando o tipo for "Viagem" (o JS tira o "hidden") -->
+                    <div class="extra-viagem" id="camposViagem" hidden>
+                        <p class="aviso">Campos extras para o tipo Viagem</p>
+                        <div class="linha-campos col-4">
+                            <div>
+                                <label for="inputDestino">Destino</label>
+                                <input type="text" id="inputDestino" placeholder="Ex.: Canadá" maxlength="60">
+                            </div>
+                            <div>
+                                <label for="inputDias">Dias</label>
+                                <input type="number" id="inputDias" placeholder="30" min="1">
+                            </div>
+                            <div>
+                                <label for="inputPassagem">Passagem estimada (R$)</label>
+                                <input type="number" id="inputPassagem" placeholder="0" min="0" step="0.01">
+                            </div>
+                            <div>
+                                <label for="inputGastoDia">Gasto por dia (R$)</label>
+                                <input type="number" id="inputGastoDia" placeholder="0" min="0" step="0.01">
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="mensagem-erro" id="mensagemErro" hidden></p>
+                    <button class="botao" type="submit">Criar meta</button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="/js/util.js"></script>
+    <script src="/js/sessao.js"></script>
+</body>
+
+</html>
