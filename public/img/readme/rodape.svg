@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 90" width="880" height="90">
+  <style>
+    .o1 { animation: onda 7s linear infinite; }
+    .o2 { animation: onda 11s linear infinite reverse; }
+    @keyframes onda { from { transform: translateX(0); } to { transform: translateX(-440px); } }
+  </style>
+  <clipPath id="c"><rect width="880" height="90"/></clipPath>
+  <g clip-path="url(#c)">
+    <path class="o2" d="M0 55 Q 110 25 220 55 T 440 55 T 660 55 T 880 55 T 1100 55 T 1320 55" fill="none" stroke="#30363D" stroke-width="3"/>
+    <path class="o1" d="M0 60 Q 110 30 220 60 T 440 60 T 660 60 T 880 60 T 1100 60 T 1320 60" fill="none" stroke="#58A6FF" stroke-width="3" opacity=".8"/>
+  </g>
+</svg>

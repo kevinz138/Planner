@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 170" width="880" height="170" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+  <style>
+    .s { animation: flutuar 4s ease-in-out infinite; }
+    .s2 { animation-delay: .4s; } .s3 { animation-delay: .8s; } .s4 { animation-delay: 1.2s; } .s5 { animation-delay: 1.6s; } .s6 { animation-delay: 2s; }
+    @keyframes flutuar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .nome { font-size: 14px; font-weight: 700; fill: #E6EDF3; }
+    .hex { font-size: 12px; fill: #8B949E; }
+  </style>
+  <g class="s"><rect x="10" y="14" width="125" height="86" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="2"/><text class="nome" x="10" y="124">Fundo</text><text class="hex" x="10" y="142">#0D1117</text></g>
+  <g class="s s2"><rect x="155" y="14" width="125" height="86" rx="12" fill="#161B22" stroke="#30363D" stroke-width="2"/><text class="nome" x="155" y="124">Cartões</text><text class="hex" x="155" y="142">#161B22</text></g>
+  <g class="s s3"><rect x="300" y="14" width="125" height="86" rx="12" fill="#58A6FF"/><text class="nome" x="300" y="124">Destaque</text><text class="hex" x="300" y="142">#58A6FF</text></g>
+  <g class="s s4"><rect x="445" y="14" width="125" height="86" rx="12" fill="#FFD23F"/><text class="nome" x="445" y="124">Crescimento</text><text class="hex" x="445" y="142">#FFD23F</text></g>
+  <g class="s s5"><rect x="590" y="14" width="125" height="86" rx="12" fill="#2EA043"/><text class="nome" x="590" y="124">Receitas (+)</text><text class="hex" x="590" y="142">#2EA043</text></g>
+  <g class="s s6"><rect x="735" y="14" width="125" height="86" rx="12" fill="#F85149"/><text class="nome" x="735" y="124">Despesas (−)</text><text class="hex" x="735" y="142">#F85149</text></g>
+</svg>

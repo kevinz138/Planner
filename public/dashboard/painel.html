@@ -33,7 +33,7 @@
                 <div>
                     <p class="etiqueta-pagina">Visão geral</p>
                     <div class="linha-ola">
-                        <h1>Olá, <span id="spanNome"></span> 👋</h1>
+                        <h1>Olá, <span id="nome-usuario"></span> 👋</h1>
                         <span class="subtitulo" id="textoMes"></span>
                     </div>
                 </div>
@@ -113,8 +113,15 @@
         </div>
     </main>
 
-    <script src="/js/util.js"></script>
     <script src="/js/sessao.js"></script>
 </body>
 
 </html>
+<script>
+    document.getElementById('nome-usuario').innerHTML = sessionStorage.NOME_USUARIO;
+
+    var idUsuario = sessionStorage.ID_USUARIO;
+    if (idUsuario == null) {
+        window.location = '../HTML/login.html';
+    }
+</script>
