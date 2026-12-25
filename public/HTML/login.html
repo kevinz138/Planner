@@ -41,20 +41,68 @@
                     <label for="ipt_senha">Senha</label>
                     <div class="campo-senha">
                         <input type="password" id="ipt_senha" placeholder="Sua senha">
-                        <button class="mostrar-senha" type="button" data-alvo="ipt_senha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line class="risco" x1="3" y1="3" x2="21" y2="21"/></svg></button>
+                        <button class="mostrar-senha" type="button" data-alvo="ipt_senha"
+                            aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                                <circle cx="12" cy="12" r="3" />
+                                <line class="risco" x1="3" y1="3" x2="21" y2="21" />
+                            </svg></button>
                     </div>
-                    <!-- Tire o "hidden" para mostrar o erro -->
-                    <p class="mensagem-erro" id="erro_login" hidden>E-mail ou senha incorretos</p>
                 </div>
 
-                <button class="botao botao-largo" type="submit">Entrar</button>
+                <button class="botao botao-largo" onclick="entrar()" type="button">Entrar</button>
             </form>
+            <div id="cardErro" class="cardErro">
+                <span class="mensagem_erro" id="erro_confirmar"></span>
+            </div>
 
             <p class="rodape-cartao">Ainda não tem conta? <a href="cadastro.html">Criar conta grátis</a></p>
         </div>
     </main>
 
-    <script src="js/senha.js"></script>
+    <script src="../js/senha.js"></script>
 </body>
 
 </html>
+<script>
+    function entrar() {
+        var emailVar = ipt_email.value;
+        var senhaVar = ipt_senha.value;
+
+        if (emailVar == `` || senhaVar == ``) {
+            erro_confirmar.innerHTML = "Não pode haver nenhum campo em branco.";
+            return false;
+        }
+
+        fetch("/usuarios/autenticar", {
+            method:"POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                emailServer: emailVar,
+                senhaServer: senhaVar
+            })
+        }).then(function(resposta) {
+            if (resposta.ok) {
+                resposta.json().then(json => {
+                    sessionStorage.EMAIL_USUARIO = json.email;
+                    sessionStorage.NOME_USUARIO = json.nome;
+                    sessionStorage.ID_USUARIO = json.id;
+
+                    window.location = "/dashboard/painel.html";
+                });
+            } else {
+                resposta.text().then(texto => {
+                    erro_confirmar.innerHTML = "E-mail ou senha incorretos.";
+                });
+            }
+        }).catch(function(erro) {
+            console.log(erro)
+            erro_confirmar.innerHTML = "Não foi possível conectar ao servidor.";
+        })
+
+        return false;
+    }
+</script>

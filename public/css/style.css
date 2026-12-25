@@ -1,22 +1,4 @@
-/* ==========================================================
-   STYLE - estilos gerais do Meu Norte
-   (as cores vêm de variaveis.css e o menu vem de header.css)
-
-   Índice:
-   1. Base
-   2. Conteúdo e títulos
-   3. Cartões e grades
-   4. Botões
-   5. Formulários
-   6. Tabelas
-   7. Cores de valores
-   8. Barras de progresso
-   9. Gráficos (rosca, barras, linha)
-   10. Página Início
-   11. Cadastro e Login
-   12. Metas
-   13. Responsivo
-   ========================================================== */
+/* STYLE - estilos gerais do Meu Norte (cores em variaveis.css, menu em header.css) */
 
 /* ---------- 1. Base ---------- */
 * {
@@ -267,8 +249,23 @@ input::placeholder {
     margin-bottom: 4px;
 }
 
-.regras li.ok {
+/* Regra ainda não cumprida */
+.regras li::before {
+    content: "○ ";
+}
+
+/* Regra cumprida (classe "valido" colocada pelo JS enquanto digita) */
+.regras li.valido {
     color: var(--verde);
+}
+
+.regras li.valido::before {
+    content: "✓ ";
+}
+
+/* Campo preenchido corretamente */
+input.valido {
+    border-color: var(--verde);
 }
 
 /* ---------- 6. Tabelas ---------- */
@@ -366,7 +363,7 @@ tr:last-child td {
 .barra-gasto { background-color: var(--vermelho); }
 
 /* ---------- 9. Gráficos ---------- */
-/* Rosca (feita só com CSS) */
+/* Rosca (só CSS) */
 .grafico-rosca {
     display: flex;
     align-items: center;
@@ -384,7 +381,7 @@ tr:last-child td {
     justify-content: center;
 }
 
-/* Painel: Moradia 35, Alimentação 25, Transporte 15, Lazer 15, Outros 10 */
+/* Rosca do Painel */
 .rosca-gastos {
     background: conic-gradient(
         var(--azul) 0% 35%,
@@ -395,7 +392,7 @@ tr:last-child td {
     );
 }
 
-/* Guardar: Conta corrente, Poupança, Investimento, Vale-alimentação */
+/* Rosca do Guardar */
 .rosca-contas {
     background: conic-gradient(
         var(--azul) 0% 14.8%,
@@ -680,9 +677,24 @@ tr:last-child td {
     color: var(--azul);
 }
 
-/* o risco sobre o olho só aparece quando a senha está visível */
+/* Animação do olho: cresce ao passar o mouse e afunda ao clicar */
+.mostrar-senha svg {
+    transition: transform 0.2s ease;
+}
+
+.mostrar-senha:hover svg {
+    transform: scale(1.15);
+}
+
+.mostrar-senha:active svg {
+    transform: scale(0.85);
+}
+
+/* O risco é "desenhado" por cima do olho quando a senha está visível */
 .mostrar-senha .risco {
-    display: none;
+    stroke-dasharray: 26;
+    stroke-dashoffset: 26;
+    transition: stroke-dashoffset 0.3s ease;
 }
 
 .mostrar-senha.visivel {
@@ -690,7 +702,7 @@ tr:last-child td {
 }
 
 .mostrar-senha.visivel .risco {
-    display: block;
+    stroke-dashoffset: 0;
 }
 
 .campo-senha input {
@@ -836,6 +848,59 @@ tr:last-child td {
     padding-top: 14px;
     border-top: 1px solid var(--borda);
     font-weight: 700;
+}
+
+/* ===== Mensagem de erro / sucesso do cadastro ===== */
+
+.cardErro {
+    margin-top: 16px;
+}
+
+/* A mensagem vira um card. Enquanto estiver vazia, fica escondida. */
+.mensagem_erro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background-color: var(--vermelho-fundo);
+    border: 1px solid var(--vermelho-borda);
+    border-radius: 8px;
+    color: var(--vermelho);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.mensagem_erro:empty {
+    display: none;
+}
+
+/* Bolinha com "!" */
+.mensagem_erro::before {
+    content: "!";
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--vermelho);
+    color: var(--fundo);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Versão verde (cadastro realizado) */
+.mensagem_erro.sucesso {
+    background-color: var(--verde-fundo);
+    border-color: var(--verde-borda);
+    color: var(--verde);
+}
+
+.mensagem_erro.sucesso::before {
+    content: "✓";
+    background-color: var(--verde);
 }
 
 /* ---------- 13. Responsivo ---------- */

@@ -1,9 +1,3 @@
-/* ==========================================================
-   VARIÁVEIS - Meu Norte
-   Todas as cores e medidas do projeto ficam aqui.
-   Precisou de uma cor nova? Adicione aqui e use com var(--nome).
-   ========================================================== */
-
 :root {
     /* Fundos */
     --fundo: #0D1117;
@@ -21,6 +15,10 @@
     --dourado: #FFD23F;   /* SÓ metas, investimentos e crescimento */
     --verde: #2EA043;     /* receitas (com +) */
     --vermelho: #F85149;  /* despesas (com −) */
+    --vermelho-fundo: rgba(248, 81, 73, 0.1);
+    --vermelho-borda: rgba(248, 81, 73, 0.4);
+    --verde-fundo: rgba(46, 160, 67, 0.1);
+    --verde-borda: rgba(46, 160, 67, 0.4);
 
     /* Cores extras dos gráficos */
     --roxo: #A78BFA;

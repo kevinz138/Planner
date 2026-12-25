@@ -34,18 +34,18 @@
             <form action="login.html">
                 <div class="campo">
                     <label for="ipt_nome">Nome</label>
-                    <input type="text" id="ipt_nome" placeholder="Seu nome">
+                    <input type="text" id="ipt_nome" oninput="validarCampos()" placeholder="Seu nome">
                 </div>
 
                 <div class="campo">
                     <label for="ipt_email">E-mail</label>
-                    <input type="email" id="ipt_email" placeholder="voce@email.com">
+                    <input type="email" id="ipt_email" oninput="validarCampos()" placeholder="voce@email.com">
                 </div>
 
                 <div class="campo">
                     <label for="ipt_senha">Senha</label>
                     <div class="campo-senha">
-                        <input type="password" id="ipt_senha" placeholder="Crie uma senha">
+                        <input type="password" id="ipt_senha" oninput="validarCampos()" placeholder="Crie uma senha">
                         <button class="mostrar-senha" type="button" data-alvo="ipt_senha"
                             aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -66,7 +66,7 @@
                 <div class="campo">
                     <label for="ipt_confirmar">Confirmar senha</label>
                     <div class="campo-senha">
-                        <input type="password" id="ipt_confirmar" placeholder="Repita a senha">
+                        <input type="password" id="ipt_confirmar" oninput="validarCampos()" placeholder="Repita a senha">
                         <button class="mostrar-senha" type="button" data-alvo="ipt_confirmar"
                             aria-label="Mostrar senha"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -87,7 +87,7 @@
         </div>
     </main>
 
-    <script src="js/senha.js"></script>
+    <script src="../js/senha.js"></script>
 </body>
 
 </html>
@@ -124,18 +124,23 @@
     }
 
     function validarCampos() {
+        var nomeVar = ipt_nome.value;
         var emailVar = ipt_email.value;
-        var regras = verificarSenha(ipt_senha.value);
+        var senhaVar = ipt_senha.value;
+        var confirmarVar = ipt_confirmar.value;
+        var regras = verificarSenha(senhaVar);
 
-        marcar(nome, nome.value.trim().length >= 2);
-        marcar(email, emailVar.indexOf("@") > 0 && emailVar.indexOf(".") > emailVar.indexOf("@") + 1 && emailVar.indexOf(" ") == -1 && !emailVar.endsWith("."));
+        marcar(ipt_nome, nomeVar.trim().length >= 2);
+        marcar(ipt_email, emailVar.indexOf("@") > 0 && emailVar.indexOf(".") > emailVar.indexOf("@") + 1 && emailVar.indexOf(" ") == -1 && !emailVar.endsWith("."));
 
         marcar(regraTamanho, regras.tamanho);
         marcar(regraMaiuscula, regras.maiuscula && regras.minuscula);
         marcar(regraNumero, regras.numero);
         marcar(regraEspecial, regras.especial);
 
-        marcar(senha, regras.tamanho && regras.maiuscula && regras.minuscula && regras.numero && regras.especial);
+        marcar(ipt_senha, regras.tamanho && regras.maiuscula && regras.minuscula && regras.numero && regras.especial);
+
+        marcar(ipt_confirmar, confirmarVar != "" && confirmarVar == senhaVar);
     }
 
     function cadastrar() {
@@ -149,6 +154,8 @@
         var temMinuscula = regras.minuscula;
         var temNumero = regras.numero;
         var temEspecial = regras.especial;
+
+        erro_confirmar.classList.remove("sucesso");
 
         if (nomeVar == `` || emailVar == `` || senhaVar == `` || confirmarVar == ``) {
             erro_confirmar.innerHTML = "Não pode haver nenhum campo em branco.";
@@ -180,10 +187,15 @@
             })
                 .then(function(resposta) {
                     if (resposta.ok) {
+                        erro_confirmar.classList.add("sucesso");
                         erro_confirmar.innerHTML = "Cadastro realizado com sucesso! Redirecionando para o login...";
 
                         setTimeout(function () {
                             window.location = "/login.html";
+                        }, 2000);
+
+                        setTimeout(function () {
+                            erro_confirmar.classList.remove("sucesso");
                         }, 2000);
                     } else {
                         erro_confirmar.innerHTML = "Não foi possível cadastrar. Esse email pode já estar em uso."
