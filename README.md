@@ -8,7 +8,6 @@
 ![Express](https://img.shields.io/badge/Express-58A6FF?style=for-the-badge&logo=express&logoColor=0D1117)
 ![MySQL](https://img.shields.io/badge/MySQL-58A6FF?style=for-the-badge&logo=mysql&logoColor=0D1117)
 ![Chart.js](https://img.shields.io/badge/Chart.js-58A6FF?style=for-the-badge&logo=chartdotjs&logoColor=0D1117)
-![Figma](https://img.shields.io/badge/Figma-58A6FF?style=for-the-badge&logo=figma&logoColor=0D1117)
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-FFD23F?style=for-the-badge)
 
 </div>
@@ -75,8 +74,7 @@ As cores ficam todas em `public/css/variaveis.css`. Para mudar uma cor do projet
 **1. Baixe o projeto**
 
 ```bash
-git clone https://github.com/kevinz138/NOME-DO-REPOSITORIO.git
-cd NOME-DO-REPOSITORIO
+git clone https://github.com/kevinz138/Planner.git
 ```
 
 **2. Instale as dependências**
