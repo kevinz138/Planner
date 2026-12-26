@@ -75,8 +75,7 @@ As cores ficam todas em `public/css/variaveis.css`. Para mudar uma cor do projet
 **1. Baixe o projeto**
 
 ```bash
-git clone https://github.com/kevinz138/NOME-DO-REPOSITORIO.git
-cd NOME-DO-REPOSITORIO
+git clone [https://github.com/kevinz138/Planner.git](https://github.com/kevinz138/Planner.git)
 ```
 
 **2. Instale as dependências**
