@@ -13,7 +13,7 @@
 
 <body onload="validarSessao()">
     <header class="menu">
-        <a class="logo" href="../HTML/painel.html">
+        <a class="logo" href="../dashboard/painel.html">
             <img class="logo-img" src="../img/logo.svg" alt="Logo Meu Norte">
             Meu Norte
         </a>
@@ -23,6 +23,13 @@
             <a href="metas.html"><span class="icone icone-metas"></span> Metas</a>
             <a href="guardar.html"><span class="icone icone-guardar"></span> Guardar</a>
         </nav>
+        <div class="usuario">
+            <span class="avatar" id="avatarUsuario"></span>
+            <div class="usuario-dados">
+                <strong id="nomeMenu"></strong>
+                <small id="emailMenu"></small>
+            </div>
+        </div>
         <a class="sair" href="../index.html"><span class="icone icone-sair"></span> Sair</a>
     </header>
 
@@ -83,7 +90,7 @@
                 <div class="cartao">
                     <div class="cabecalho-cartao">
                         <h2>Últimas movimentações</h2>
-                        <a href="/HTML/lancamentos.html">Ver lançamentos →</a>
+                        <a href="/dashboard/lancamentos.html">Ver lançamentos →</a>
                     </div>
                     <div class="tabela-rolagem">
                         <table>
@@ -106,22 +113,19 @@
                     <p class="subtitulo" style="margin-bottom: 18px;">Acompanhe seu progresso</p>
                     <div id="listaMetasPainel"></div>
                     <p class="vazio" id="vazioMetasPainel">Você ainda não criou metas.</p>
-                    <a href="/HTML/metas.html">Ver todas →</a>
+                    <a href="/dashboard/metas.html">Ver todas →</a>
                 </div>
             </section>
 
         </div>
     </main>
 
+    <script>
+        document.getElementById("nome-usuario").innerHTML = sessionStorage.NOME_USUARIO;
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="/js/sessao.js"></script>
+    <script src="/js/painel.js"></script>
 </body>
 
 </html>
-<script>
-    document.getElementById('nome-usuario').innerHTML = sessionStorage.NOME_USUARIO;
-
-    var idUsuario = sessionStorage.ID_USUARIO;
-    if (idUsuario == null) {
-        window.location = '../HTML/login.html';
-    }
-</script>

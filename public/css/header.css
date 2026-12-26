@@ -149,6 +149,69 @@
     margin-top: 8px;
 }
 
+/* ===== Conta do usuário no menu lateral ===== */
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 6px;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+/* Bolinha com a primeira letra do nome */
+.avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--azul);
+    color: var(--texto-sobre-azul);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* min-width: 0 deixa o texto longo ser cortado com "..." em vez de estourar o menu */
+.usuario-dados {
+    min-width: 0;
+}
+
+.usuario-dados strong,
+.usuario-dados small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.usuario-dados strong {
+    font-size: 14px;
+    color: var(--texto);
+}
+
+.usuario-dados small {
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+@media (max-width: 850px) {
+    .usuario {
+        padding: 0;
+        margin-bottom: 0;
+        border: none;
+        background: none;
+    }
+
+    .usuario-dados small {
+        display: none;
+    }
+}
+
 /* ---------- Celular / tela pequena: menu vira barra no topo ---------- */
 @media (max-width: 850px) {
     .menu {
