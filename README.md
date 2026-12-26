@@ -10,8 +10,6 @@
 ![Chart.js](https://img.shields.io/badge/Chart.js-58A6FF?style=for-the-badge&logo=chartdotjs&logoColor=0D1117)
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-FFD23F?style=for-the-badge)
 
-</div>
-
 > “Seu dinheiro, com direção.”
 
 <p align="center"><img src="public/img/readme/divisor.svg" alt="" width="880"></p>
@@ -24,6 +22,8 @@ O projeto foi criado a partir do template **Web Data Viz** da SPTech ([BandTec/w
 
 <p align="center"><img src="public/img/readme/pilares.svg" alt="Controle seus gastos, realize seus objetivos e veja o dinheiro crescer" width="880"></p>
 
+</div>
+
 ## ✨ Funcionalidades
 
 - **Início:** apresentação curta do projeto.
@@ -34,6 +34,8 @@ O projeto foi criado a partir do template **Web Data Viz** da SPTech ([BandTec/w
 - **Guardar:** onde está o dinheiro (conta corrente, poupança, investimento) e simulador de crescimento com juros compostos.
 
 <p align="center"><img src="public/img/readme/divisor.svg" alt="" width="880"></p>
+
+<div align="center">
 
 ## 🎨 Identidade visual
 
@@ -70,6 +72,8 @@ As cores ficam todas em `public/css/variaveis.css`. Para mudar uma cor do projet
 | Git | baixa o projeto | [git-scm.com](https://git-scm.com) |
 
 ### Passo a passo
+
+</div>
 
 **1. Baixe o projeto**
 
@@ -122,6 +126,8 @@ http://localhost:3333/index.html
 
 Use a porta que você colocou em `APP_PORT`. Sempre abra pelo endereço `localhost`: abrir o arquivo HTML direto da pasta não funciona, porque as páginas dependem do servidor.
 
+<div align="center">
+
 ### Problemas comuns
 
 | Problema | O que fazer |
@@ -137,6 +143,8 @@ Use a porta que você colocou em `APP_PORT`. Sempre abra pelo endereço `localho
 ## 🗄️ Banco de dados
 
 O banco `meuNorte` tem 6 tabelas. Os nomes seguem camelCase, sem underline: chaves primárias como `idUsuario` e estrangeiras como `fkUsuario`.
+
+</div>
 
 ```mermaid
 erDiagram
@@ -185,6 +193,8 @@ erDiagram
     }
 ```
 
+<div align="center">
+
 ## 🔌 Rotas da API
 
 | Método | Rota | O que faz |
@@ -196,9 +206,10 @@ As rotas de lançamentos, painel, contas e metas serão adicionadas conforme cad
 
 ## 📁 Estrutura do projeto
 
+</div>
+
 ```
 Planner/
-├── DOCUMENTOS_DE_APOIO/
 ├── src/
 │   ├── database/      conexão (config.js) e script do banco
 │   ├── models/        SQL de cada tabela
@@ -212,17 +223,7 @@ Planner/
 └── app.js             servidor Express
 ```
 
-## 🗺️ Status do projeto
-
-- [x] Design das telas no Figma
-- [x] HTML e CSS das páginas
-- [x] Banco de dados MySQL
-- [ ] Cadastro e login
-- [ ] Lançamentos
-- [ ] Painel com gráficos
-- [ ] Guardar: contas e simulador de crescimento
-- [ ] Metas e aportes
-- [ ] Busca de passagens mais baratas para metas de viagem (API externa)
+<div align="center">
 
 ## 🔗 Créditos e ferramentas
 
@@ -235,8 +236,10 @@ Planner/
 
 ## ✍️ Autor
 
-**Kevin Alves Silva**, estudante de Análise e Desenvolvimento de Sistemas na SPTech.
+**Kevin Alves Silva**.
 
 [![GitHub](https://img.shields.io/badge/GitHub-kevinz138-58A6FF?style=for-the-badge&logo=github&logoColor=0D1117)](https://github.com/kevinz138)
 
 <p align="center"><img src="public/img/readme/rodape.svg" alt="" width="880"></p>
+
+</div>
