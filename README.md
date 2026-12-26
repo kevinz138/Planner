@@ -227,12 +227,16 @@ Planner/
 
 ## 🔗 Créditos e ferramentas
 
+</div>
+
 - [Web Data Viz (SPTech)](https://github.com/BandTec/web-data-viz): template base do projeto
 - [Chart.js](https://www.chartjs.org): gráficos
 - [Figma](https://www.figma.com): design das telas
 - [Shields.io](https://shields.io): selos deste README
 
 <p align="center"><img src="public/img/readme/divisor.svg" alt="" width="880"></p>
+
+<div align="center">
 
 ## ✍️ Autor
 
