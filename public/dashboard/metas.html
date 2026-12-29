@@ -13,7 +13,7 @@
 
 <body onload="validarSessao()">
     <header class="menu">
-        <a class="logo" href="../HTML/painel.html">
+        <a class="logo" href="../dashboard/painel.html">
             <img class="logo-img" src="../img/logo.svg" alt="Logo Meu Norte">
             Meu Norte
         </a>
@@ -30,7 +30,7 @@
                 <small id="emailMenu"></small>
             </div>
         </div>
-        <a class="sair" href="../index.html"><span class="icone icone-sair"></span> Sair</a>
+        <a class="sair" href="#" onclick="limparSessao()"><span class="icone icone-sair"></span> Sair</a>
     </header>
 
     <main>
@@ -43,6 +43,19 @@
                 </div>
                 <button class="botao" id="botaoNovaMeta" type="button">+ Nova meta</button>
             </div>
+
+                        <section class="faixa-mes">
+                <div class="cartao faixa-item">
+                    <p id="tituloSobrouMes">Sobrou</p>
+                    <strong id="valorSobrouMes">R$ 0,00</strong>
+                    <p class="dica">Entrou − Saiu − Guardado</p>
+                </div>
+                <div class="cartao faixa-item">
+                    <p id="tituloGuardadoMes">Guardado</p>
+                    <strong id="valorGuardadoMes">R$ 0,00</strong>
+                    <p class="dica">Soma do que você guardou nas metas este mês</p>
+                </div>
+            </section>
 
             <!-- Os cartões de meta são criados pelo JS a partir do banco -->
             <section class="grade grade-3" id="listaMetas"></section>
@@ -62,7 +75,8 @@
                     <div class="linha-campos col-3">
                         <div>
                             <label for="inputNomeMeta">Nome</label>
-                            <input type="text" id="inputNomeMeta" placeholder="Ex.: Minha próxima viagem" maxlength="60">
+                            <input type="text" id="inputNomeMeta" placeholder="Ex.: Minha próxima viagem"
+                                maxlength="60">
                         </div>
                         <div>
                             <label for="selectTipoMeta">Tipo</label>
@@ -124,6 +138,7 @@
 
     <script src="/js/util.js"></script>
     <script src="/js/sessao.js"></script>
+    <script src="/js/metas.js"></script>
 </body>
 
 </html>

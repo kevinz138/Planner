@@ -83,10 +83,22 @@ h2 {
     margin-bottom: var(--espaco);
 }
 
-.grade-4 { grid-template-columns: repeat(4, 1fr); }
-.grade-3 { grid-template-columns: repeat(3, 1fr); }
-.grade-2 { grid-template-columns: 1fr 1fr; }
-.grade-70-30 { grid-template-columns: 2fr 1fr; align-items: start; }
+.grade-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.grade-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grade-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.grade-70-30 {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+}
 
 /* Cartão de resumo do Painel */
 .resumo .nome {
@@ -165,10 +177,21 @@ h2 {
     cursor: pointer;
 }
 
-.botao-entrada { color: var(--verde); }
-.botao-saida { color: var(--vermelho); }
-.botao-entrada.ativo { border-color: var(--verde); }
-.botao-saida.ativo { border-color: var(--vermelho); }
+.botao-entrada {
+    color: var(--verde);
+}
+
+.botao-saida {
+    color: var(--vermelho);
+}
+
+.botao-entrada.ativo {
+    border-color: var(--verde);
+}
+
+.botao-saida.ativo {
+    border-color: var(--vermelho);
+}
 
 /* Links de texto (Editar / Excluir) */
 .acao {
@@ -228,9 +251,19 @@ input::placeholder {
     margin-bottom: 16px;
 }
 
-.col-3 { grid-template-columns: repeat(3, 1fr); }
-.col-4 { grid-template-columns: repeat(4, 1fr); }
-.col-form-lancamento { grid-template-columns: 1fr 2fr 1.4fr 1.2fr auto; align-items: end; margin-bottom: 0; }
+.col-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.col-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.col-form-lancamento {
+    grid-template-columns: 1fr 2fr 1.4fr 1.2fr auto;
+    align-items: end;
+    margin-bottom: 0;
+}
 
 .mensagem-erro {
     margin-top: 6px;
@@ -328,10 +361,21 @@ tr:last-child td {
 }
 
 /* ---------- 7. Cores de valores ---------- */
-.positivo { color: var(--verde); }
-.negativo { color: var(--vermelho); }
-.azul { color: var(--azul); }
-.dourado { color: var(--dourado); }
+.positivo {
+    color: var(--verde);
+}
+
+.negativo {
+    color: var(--vermelho);
+}
+
+.azul {
+    color: var(--azul);
+}
+
+.dourado {
+    color: var(--dourado);
+}
 
 /* ---------- 8. Barras de progresso ---------- */
 .item-barra {
@@ -359,8 +403,13 @@ tr:last-child td {
     border-radius: 4px;
 }
 
-.barra-meta { background-color: var(--dourado); }
-.barra-gasto { background-color: var(--vermelho); }
+.barra-meta {
+    background-color: var(--dourado);
+}
+
+.barra-gasto {
+    background-color: var(--vermelho);
+}
 
 /* ---------- 9. Gráficos ---------- */
 /* Rosca (só CSS) */
@@ -383,23 +432,19 @@ tr:last-child td {
 
 /* Rosca do Painel */
 .rosca-gastos {
-    background: conic-gradient(
-        var(--azul) 0% 35%,
-        var(--roxo) 35% 60%,
-        var(--verde) 60% 75%,
-        var(--laranja) 75% 90%,
-        var(--cinza) 90% 100%
-    );
+    background: conic-gradient(var(--azul) 0% 35%,
+            var(--roxo) 35% 60%,
+            var(--verde) 60% 75%,
+            var(--laranja) 75% 90%,
+            var(--cinza) 90% 100%);
 }
 
 /* Rosca do Guardar */
 .rosca-contas {
-    background: conic-gradient(
-        var(--azul) 0% 14.8%,
-        var(--roxo) 14.8% 40.6%,
-        var(--dourado) 40.6% 96.8%,
-        var(--cinza) 96.8% 100%
-    );
+    background: conic-gradient(var(--azul) 0% 14.8%,
+            var(--roxo) 14.8% 40.6%,
+            var(--dourado) 40.6% 96.8%,
+            var(--cinza) 96.8% 100%);
 }
 
 .rosca .miolo {
@@ -450,12 +495,29 @@ tr:last-child td {
     color: var(--texto);
 }
 
-.c-azul { --cor: var(--azul); }
-.c-roxo { --cor: var(--roxo); }
-.c-verde { --cor: var(--verde); }
-.c-laranja { --cor: var(--laranja); }
-.c-cinza { --cor: var(--cinza); }
-.c-dourado { --cor: var(--dourado); }
+.c-azul {
+    --cor: var(--azul);
+}
+
+.c-roxo {
+    --cor: var(--roxo);
+}
+
+.c-verde {
+    --cor: var(--verde);
+}
+
+.c-laranja {
+    --cor: var(--laranja);
+}
+
+.c-cinza {
+    --cor: var(--cinza);
+}
+
+.c-dourado {
+    --cor: var(--dourado);
+}
 
 /* Barras Entradas x Saídas */
 .legenda-barras {
@@ -503,8 +565,13 @@ tr:last-child td {
     border-radius: 2px 2px 0 0;
 }
 
-.barra-entrada { background-color: var(--verde); }
-.barra-saida { background-color: var(--vermelho); }
+.barra-entrada {
+    background-color: var(--verde);
+}
+
+.barra-saida {
+    background-color: var(--vermelho);
+}
 
 .meses {
     display: flex;
@@ -903,11 +970,154 @@ tr:last-child td {
     background-color: var(--verde);
 }
 
+.cartao-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.meta-tipo {
+    align-self: flex-start;
+    background: rgba(255, 210, 63, 0.12);
+    color: #FFD23F;
+    border: 1px solid rgba(255, 210, 63, 0.35);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cartao-meta h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.meta-valores {
+    margin: 0;
+    color: #8B949E;
+}
+
+.meta-valores strong {
+    color: #E6EDF3;
+    font-size: 20px;
+}
+
+.meta-barra {
+    height: 10px;
+    background: #30363D;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.meta-barra-cheia {
+    height: 100%;
+    background: #FFD23F;
+    border-radius: 999px;
+}
+
+.meta-detalhe {
+    margin: 0;
+    color: #8B949E;
+    font-size: 14px;
+}
+
+.meta-sugestao {
+    margin: 0;
+    color: #FFD23F;
+    font-weight: 600;
+}
+
+.meta-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.meta-acoes button {
+    white-space: nowrap;
+}
+
+.botao-excluir {
+    background: transparent;
+    color: #F85149;
+    border: 1px solid #F85149;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-excluir:hover {
+    background: rgba(248, 81, 73, 0.12);
+}
+
+.botao-retirar {
+    background: transparent;
+    color: #E6EDF3;
+    border: 1px solid #30363D;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao-retirar:hover {
+    border-color: #8B949E;
+}
+
+.faixa-mes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.faixa-item p {
+    margin: 0;
+    color: #8B949E;
+    font-size: 14px;
+}
+
+.faixa-item strong {
+    display: block;
+    font-size: 28px;
+    margin-top: 4px;
+}
+
+.faixa-item .dica {
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+#valorGuardadoMes {
+    color: #FFD23F;
+}
+
+@media (max-width: 520px) {
+    .faixa-mes {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 /* ---------- 13. Responsivo ---------- */
+/* minmax(0, 1fr) deixa a coluna encolher; com só 1fr uma tabela larga empurrava a página para o lado */
+.cartao {
+    min-width: 0;
+}
+
 @media (max-width: 1100px) {
-    .grade-4 { grid-template-columns: 1fr 1fr; }
-    .grade-3 { grid-template-columns: 1fr; }
-    .col-form-lancamento { grid-template-columns: 1fr 1fr; }
+    .grade-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .col-form-lancamento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 850px) {
@@ -916,11 +1126,20 @@ tr:last-child td {
         padding: 24px 16px;
     }
 
+    /* páginas do painel: espaço para a barra de cima e as abas de baixo */
+    body:has(.usuario) main {
+        padding: 80px 16px 96px 16px;
+    }
+
     .grade-2,
     .grade-70-30,
     .col-3,
     .col-4 {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cartao {
+        padding: 16px;
     }
 
     .hero h1 {
@@ -932,6 +1151,10 @@ tr:last-child td {
         gap: 12px;
     }
 
+    .filtro-periodo {
+        width: 100%;
+    }
+
     .grafico-rosca {
         flex-direction: column;
         align-items: flex-start;
@@ -941,15 +1164,100 @@ tr:last-child td {
         width: 100%;
     }
 
-    /* tabelas largas rolam para o lado */
+    /* tabelas largas rolam para o lado dentro do cartão */
     .tabela-rolagem {
         overflow-x: auto;
+    }
+
+    th,
+    td {
+        padding: 10px 4px;
+        font-size: 13px;
     }
 }
 
 @media (max-width: 520px) {
+
     .grade-4,
     .col-form-lancamento {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
+
+    /* Histórico de lançamentos: cada linha vira um bloco
+       categoria ........ valor
+       data  descrição .. Excluir */
+    .tabela-rolagem:has(#tabelaLancamentos) thead {
+        display: none;
+    }
+
+    .tabela-rolagem:has(#tabelaLancamentos) table,
+    #tabelaLancamentos {
+        display: block;
+    }
+
+    #tabelaLancamentos tr {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+            "categoria categoria valor"
+            "data descricao acao";
+        gap: 4px 10px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    #tabelaLancamentos tr:last-child {
+        border-bottom: none;
+    }
+
+    #tabelaLancamentos td {
+        padding: 0;
+        border: none;
+    }
+
+    #tabelaLancamentos td:nth-child(1) {
+        grid-area: data;
+        font-size: 12px;
+    }
+
+    #tabelaLancamentos td:nth-child(2) {
+        grid-area: descricao;
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #tabelaLancamentos td:nth-child(3) {
+        grid-area: categoria;
+        font-size: 14px;
+        color: var(--texto);
+        font-weight: 600;
+    }
+
+    #tabelaLancamentos td:nth-child(4) {
+        grid-area: valor;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    #tabelaLancamentos td:nth-child(5) {
+        grid-area: acao;
+    }
+}
+
+/* ---------- Painel: período e conta do resumo ---------- */
+.filtro-periodo {
+    width: 220px;
+}
+
+.filtro-periodo label {
+    color: var(--texto-secundario);
+}
+
+.resumo .dica {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--texto-secundario);
 }

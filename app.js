@@ -18,7 +18,9 @@ var app = express();
 var usuarioRouter = require("./src/routes/usuarios");
 var painelRouter = require("./src/routes/painel");
 var categoriasRouter = require("./src/routes/categorias");
-var lancamentoRouter = require("./src/routes/lancamentos")
+var lancamentoRouter = require("./src/routes/lancamentos");
+var metasRouter = require("./src/routes/metas");
+var aportesRouter = require("./src/routes/aportes");
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -31,6 +33,8 @@ app.use("/usuarios", usuarioRouter);
 app.use("/painel", painelRouter);
 app.use("/categorias", categoriasRouter);
 app.use("/lancamentos", lancamentoRouter);
+app.use("/metas", metasRouter);
+app.use("/aportes", aportesRouter);
 
 app.listen(PORTA_APP, function () {
     console.log(`

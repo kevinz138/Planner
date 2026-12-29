@@ -1,9 +1,5 @@
 var idUsuario = sessionStorage.ID_USUARIO;
 
-function dinheiro(numero) {
-    return numero.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
-
 function carregarTotais() {
     fetch("/painel/totais/" + idUsuario)
         .then(function(resposta) {

@@ -2,7 +2,7 @@
    HEADER - menu lateral do Meu Norte
    Usado em todas as páginas.
    ========================================================== */
-
+ 
 .menu {
     position: fixed;
     top: 0;
@@ -16,7 +16,7 @@
     flex-direction: column;
     z-index: 10;
 }
-
+ 
 /* Logo */
 .menu .logo {
     display: flex;
@@ -30,12 +30,12 @@
     color: var(--texto);
     text-decoration: none;
 }
-
+ 
 .menu .logo-img {
     width: 34px;
     height: 34px;
 }
-
+ 
 /* Links */
 .menu nav {
     display: flex;
@@ -43,7 +43,7 @@
     gap: 6px;
     flex: 1;
 }
-
+ 
 .menu nav a,
 .menu .sair {
     display: flex;
@@ -57,20 +57,20 @@
     color: var(--texto-secundario);
     text-decoration: none;
 }
-
+ 
 .menu nav a:hover,
 .menu .sair:hover {
     color: var(--texto);
     background-color: var(--cartao);
 }
-
+ 
 /* Página atual */
 .menu nav a.ativo {
     background-color: var(--cartao);
     border-color: var(--borda);
     color: var(--azul);
 }
-
+ 
 /* Ícones (SVG embutido aqui no CSS, então funcionam em qualquer caminho). Usam a cor do texto do link (currentColor),
    então ficam azuis sozinhos quando o link está ativo. */
 .icone {
@@ -88,7 +88,7 @@
     -webkit-mask-size: contain;
     mask-size: contain;
 }
-
+ 
 .icone-painel { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='9' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='5' rx='1.5'/%3E%3Crect x='14' y='12' width='7' height='9' rx='1.5'/%3E%3Crect x='3' y='16' width='7' height='5' rx='1.5'/%3E%3C/svg%3E"); }
 .icone-lancamentos { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 20V4'/%3E%3Cpath d='M3 8l4-4 4 4'/%3E%3Cpath d='M17 4v16'/%3E%3Cpath d='M13 16l4 4 4-4'/%3E%3C/svg%3E"); }
 .icone-metas { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1' fill='%23000'/%3E%3C/svg%3E"); }
@@ -96,7 +96,7 @@
 .icone-inicio { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8'/%3E%3Cpath d='M5 9.5V20h14V9.5'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E"); }
 .icone-entrar { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4'/%3E%3Cpath d='M10 17l5-5-5-5'/%3E%3Cpath d='M15 12H3'/%3E%3C/svg%3E"); }
 .icone-sair { --icone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4'/%3E%3Cpath d='M16 17l5-5-5-5'/%3E%3Cpath d='M21 12H9'/%3E%3C/svg%3E"); }
-
+ 
 /* Botões do menu das páginas públicas (Entrar / Criar conta grátis) */
 .menu-acoes {
     display: flex;
@@ -105,7 +105,7 @@
     padding-top: 16px;
     border-top: 1px solid var(--borda);
 }
-
+ 
 .botao-menu {
     display: flex;
     align-items: center;
@@ -119,28 +119,28 @@
     color: var(--texto);
     text-decoration: none;
 }
-
+ 
 .botao-menu:hover {
     border-color: var(--azul);
     color: var(--azul);
 }
-
+ 
 .botao-menu.ativo {
     border-color: var(--azul);
     color: var(--azul);
 }
-
+ 
 .botao-menu-principal {
     background-color: var(--azul);
     border-color: var(--azul);
     color: var(--texto-sobre-azul);
 }
-
+ 
 .botao-menu-principal:hover {
     color: var(--texto-sobre-azul);
     opacity: 0.9;
 }
-
+ 
 /* Sair fica embaixo */
 .menu .sair {
     border-top: 1px solid var(--borda);
@@ -148,7 +148,7 @@
     padding-top: 16px;
     margin-top: 8px;
 }
-
+ 
 /* ===== Conta do usuário no menu lateral ===== */
 .usuario {
     display: flex;
@@ -160,7 +160,7 @@
     border: 1px solid var(--borda);
     border-radius: 10px;
 }
-
+ 
 /* Bolinha com a primeira letra do nome */
 .avatar {
     width: 36px;
@@ -175,12 +175,12 @@
     font-size: 15px;
     font-weight: 700;
 }
-
+ 
 /* min-width: 0 deixa o texto longo ser cortado com "..." em vez de estourar o menu */
 .usuario-dados {
     min-width: 0;
 }
-
+ 
 .usuario-dados strong,
 .usuario-dados small {
     display: block;
@@ -188,17 +188,17 @@
     white-space: nowrap;
     text-overflow: ellipsis;
 }
-
+ 
 .usuario-dados strong {
     font-size: 14px;
     color: var(--texto);
 }
-
+ 
 .usuario-dados small {
     font-size: 12px;
     color: var(--texto-secundario);
 }
-
+ 
 @media (max-width: 850px) {
     .usuario {
         padding: 0;
@@ -206,12 +206,12 @@
         border: none;
         background: none;
     }
-
+ 
     .usuario-dados small {
         display: none;
     }
 }
-
+ 
 /* ---------- Celular / tela pequena: menu vira barra no topo ---------- */
 @media (max-width: 850px) {
     .menu {
@@ -225,13 +225,13 @@
         border-right: none;
         border-bottom: 1px solid var(--borda);
     }
-
+ 
     .menu .logo {
         border-bottom: none;
         margin-bottom: 0;
         padding: 0;
     }
-
+ 
     .menu nav {
         flex-direction: row;
         flex-wrap: wrap;
@@ -241,17 +241,17 @@
         width: 100%;
         margin-top: 10px;
     }
-
+ 
     .menu nav a {
         padding: 8px 10px;
     }
-
+ 
     .menu .sair {
         border-top: none;
         padding: 8px 10px;
         margin-top: 0;
     }
-
+ 
     .menu-acoes {
         flex-direction: row;
         order: 4;
@@ -259,8 +259,82 @@
         border-top: none;
         padding-top: 10px;
     }
-
+ 
     .botao-menu {
         flex: 1;
     }
 }
+/* ---------- Celular: menu do painel vira barra em cima e abas embaixo ---------- */
+@media (max-width: 850px) {
+    .menu:has(.usuario) {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: auto;
+        width: 100%;
+        flex-wrap: nowrap;
+        gap: 12px;
+        padding: 10px 16px;
+    }
+ 
+    .menu:has(.usuario) .logo {
+        font-size: 16px;
+    }
+ 
+    .menu:has(.usuario) .logo-img {
+        width: 28px;
+        height: 28px;
+    }
+ 
+    .menu:has(.usuario) .usuario {
+        margin-left: auto;
+    }
+ 
+    .menu:has(.usuario) .usuario-dados {
+        display: none;
+    }
+ 
+    .menu:has(.usuario) .avatar {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+ 
+    /* Sair fica só com o ícone */
+    .menu:has(.usuario) .sair {
+        font-size: 0;
+        gap: 0;
+        padding: 8px;
+        border-radius: 8px;
+    }
+ 
+    /* Links viram abas fixas no rodapé da tela */
+    .menu:has(.usuario) nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        order: 0;
+        width: 100%;
+        margin-top: 0;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+        gap: 0;
+        padding: 6px 8px;
+        background-color: var(--fundo-menu);
+        border-top: 1px solid var(--borda);
+        z-index: 20;
+    }
+ 
+    .menu:has(.usuario) nav a {
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        padding: 8px 4px;
+        font-size: 11px;
+    }
+}
+ 

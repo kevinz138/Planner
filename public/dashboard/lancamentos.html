@@ -13,7 +13,7 @@
 
 <body onload="validarSessao()">
     <header class="menu">
-        <a class="logo" href="../HTML/painel.html">
+        <a class="logo" href="../dashboard/painel.html">
             <img class="logo-img" src="../img/logo.svg" alt="Logo Meu Norte">
             Meu Norte
         </a>
@@ -30,7 +30,7 @@
                 <small id="emailMenu"></small>
             </div>
         </div>
-        <a class="sair" href="../index.html"><span class="icone icone-sair"></span> Sair</a>
+        <a class="sair" href="#" onclick="limparSessao()"><span class="icone icone-sair"></span> Sair</a>
     </header>
 
     <main>
@@ -130,7 +130,7 @@
 
                 <div class="cartao">
                     <h2>Gastos por categoria</h2>
-                    <p class="subtitulo" style="margin-bottom: 18px;">Com os filtros selecionados</p>
+                    <p class="subtitulo" id="subtituloGastos" style="margin-bottom: 18px;"></p>
                     <div id="gastosPorCategoria"></div>
                     <p class="vazio" id="vazioGastos">Sem gastos no período.</p>
                 </div>
@@ -140,6 +140,7 @@
     </main>
 
     <script src="/js/sessao.js"></script>
+    <script src="/js/util.js"></script>
     <script src="/js/lancamentos.js"></script>
 </body>
 

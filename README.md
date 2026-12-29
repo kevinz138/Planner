@@ -16,13 +16,32 @@
 
 ## 🧭 Sobre o projeto
 
-O **Meu Norte** é um planner financeiro pessoal feito como projeto acadêmico na SPTech. A ideia é simples: ajudar uma pessoa a organizar o dinheiro em um só lugar, vendo o que entra, o que sai e quanto falta para chegar nos seus objetivos.
+O **Meu Norte** é um planner financeiro pessoal, feito como projeto de estudo e portfólio. A ideia é simples: ajudar uma pessoa a organizar o dinheiro em um só lugar, vendo o que entra, o que sai e quanto falta para chegar nos seus objetivos.
 
-O projeto foi criado a partir do template **Web Data Viz** da SPTech ([BandTec/web-data-viz](https://github.com/BandTec/web-data-viz)), que traz a base de cadastro, login, conexão com o banco e gráficos. Em cima dele foram feitos o design, as telas e a estrutura do banco do planner.
+Existem muitos aplicativos de finanças por aí, e este não quer competir com nenhum deles. **Ele não é um produto oficial, não pertence a nenhuma empresa ou banco e não existe um site no ar para criar conta.**
+
+O código parte do template **Web Data Viz** da SPTech ([BandTec/web-data-viz](https://github.com/BandTec/web-data-viz)), que traz a base de cadastro, login, conexão com o banco e gráficos. Em cima dele foram feitos o design, as telas e a estrutura do banco do planner.
 
 <p align="center"><img src="public/img/readme/pilares.svg" alt="Controle seus gastos, realize seus objetivos e veja o dinheiro crescer" width="880"></p>
 
 </div>
+
+## 🔒 Seus dados ficam com você
+
+O Meu Norte **não é um serviço online**: não existe um servidor meu guardando contas ou lançamentos. Você roda o projeto na sua própria máquina (ou em uma máquina virtual ou servidor seu), e tudo acontece ali:
+
+- o **servidor** (Node.js) entrega as páginas;
+- o **banco** (MySQL) guarda lançamentos, contas e metas;
+- **nada é enviado ao autor**, que não tem acesso a nenhum dado seu.
+
+Rodando só no seu computador, só você enxerga os dados. A única conexão externa é o Chart.js, carregado de um CDN, sem nenhum dado financeiro.
+
+## ⚠️ Avisos importantes
+
+- **Sem vínculo.** Não há ligação com bancos, corretoras ou qualquer marca.
+- **Não é aconselhamento financeiro.** O simulador é uma conta simples de juros compostos, só para ilustrar.
+- **Segurança básica.** As senhas ficam sem criptografia na tabela `usuario` e o servidor confia no id enviado pelo navegador. Não use uma senha que você usa em outros lugares e não exponha o servidor à internet.
+- **Backup por sua conta.** Os dados existem só no seu banco, então faça cópias você mesmo.
 
 ## ✨ Funcionalidades
 
@@ -126,6 +145,8 @@ http://localhost:3333/index.html
 
 Use a porta que você colocou em `APP_PORT`. Sempre abra pelo endereço `localhost`: abrir o arquivo HTML direto da pasta não funciona, porque as páginas dependem do servidor.
 
+**Em máquina virtual ou servidor próprio:** os passos são os mesmos, dentro dessa máquina, trocando `localhost` pelo endereço dela. Quem alcançar esse endereço na rede consegue abrir o site.
+
 <div align="center">
 
 ### Problemas comuns
@@ -201,8 +222,11 @@ erDiagram
 |---|---|---|
 | POST | `/usuarios/cadastrar` | cria uma conta (`nomeServer`, `emailServer`, `senhaServer`) |
 | POST | `/usuarios/autenticar` | faz login (`emailServer`, `senhaServer`) |
+| GET | `/categorias` | lista as categorias de entrada e saída |
+| POST | `/lancamentos` | grava um lançamento (`idUsuarioServer`, `idCategoriaServer`, `valorServer`, `descricaoServer`, `dataServer`) |
+| GET | `/painel/totais/:idUsuario` | total que entrou e saiu no mês atual |
 
-As rotas de lançamentos, painel, contas e metas serão adicionadas conforme cada etapa for concluída.
+As demais rotas (listar lançamentos, gastos por categoria, contas e metas) serão adicionadas conforme cada etapa for concluída.
 
 ## 📁 Estrutura do projeto
 
@@ -217,7 +241,8 @@ Planner/
 │   └── routes/        URLs da API
 ├── public/
 │   ├── css/           variaveis.css, header.css e style.css
-│   ├── HTML/          painel, lançamentos, metas e guardar
+│   ├── HTML/          início, login e cadastro
+│   ├── dashboard/     painel, lançamentos, metas e guardar
 │   ├── img/           logo, ícones e imagens do README
 │   └── js/            scripts das páginas
 └── app.js             servidor Express

@@ -13,15 +13,44 @@ function gravar(req, res) {
     }
 
     lancamentoModel.gravar(idUsuario, idCategoria, valor, descricao, data)
-        .then(function(resultado) {
+        .then(function (resultado) {
             res.status(201).json(resultado);
         })
-        .catch(function(erro) {
+        .catch(function (erro) {
             console.log(erro);
             res.status(500).json(erro.sqlMessage);
+        });
+}
+
+function listar(req, res) {
+    var idUsuario = req.params.idUsuario;
+
+    lancamentoModel.listar(idUsuario)
+        .then(function (resultado) {
+            res.json(resultado);
         })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
+function excluir(req, res) {
+    var idLancamento = req.params.idLancamento;
+    var idUsuario = req.params.idUsuario;
+
+    lancamentoModel.excluir(idLancamento, idUsuario)
+        .then(function (resultado) {
+            res.json(resultado)
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            res.status(500).json(erro.sqlMessage);
+        });
 }
 
 module.exports = {
-    gravar
+    gravar,
+    listar,
+    excluir
 };

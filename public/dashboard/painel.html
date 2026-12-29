@@ -30,7 +30,7 @@
                 <small id="emailMenu"></small>
             </div>
         </div>
-        <a class="sair" href="../index.html"><span class="icone icone-sair"></span> Sair</a>
+        <a class="sair" href="#" onclick="limparSessao()"><span class="icone icone-sair"></span> Sair</a>
     </header>
 
     <main>
@@ -39,14 +39,19 @@
             <div class="topo-pagina">
                 <div>
                     <p class="etiqueta-pagina">Visão geral</p>
-                    <div class="linha-ola">
-                        <h1>Olá, <span id="nome-usuario"></span> 👋</h1>
-                        <span class="subtitulo" id="textoMes"></span>
-                    </div>
+                    <h1>Olá, <span id="nome-usuario"></span> 👋</h1>
+                    <p class="subtitulo" id="textoMes"></p>
+                </div>
+
+                <div class="filtro-periodo">
+                    <label for="selectMes">Período</label>
+                    <select id="selectMes">
+                        <option value="">Tudo</option>
+                    </select>
                 </div>
             </div>
 
-            <!-- Resumo (os valores vêm do banco) -->
+            <!-- Resumo do período escolhido (a conta: Entrou - Saiu - Guardado = Sobrou) -->
             <section class="grade grade-4">
                 <div class="cartao resumo">
                     <p class="nome">Entrou</p>
@@ -57,12 +62,13 @@
                     <p class="valor negativo" id="valorSaiu">R$ 0,00</p>
                 </div>
                 <div class="cartao resumo">
-                    <p class="nome">Sobrou</p>
-                    <p class="valor azul" id="valorSobrou">R$ 0,00</p>
+                    <p class="nome" id="nomeGuardado">Guardado</p>
+                    <p class="valor dourado" id="valorGuardado">R$ 0,00</p>
                 </div>
                 <div class="cartao resumo">
-                    <p class="nome">Guardado nas metas</p>
-                    <p class="valor dourado" id="valorGuardado">R$ 0,00</p>
+                    <p class="nome">Sobrou</p>
+                    <p class="valor azul" id="valorSobrou">R$ 0,00</p>
+                    <p class="dica">Entrou − Saiu − Guardado</p>
                 </div>
             </section>
 
@@ -70,15 +76,15 @@
             <section class="grade grade-2">
                 <div class="cartao">
                     <h2>Para onde foi o dinheiro</h2>
-                    <p class="subtitulo">Distribuição por categoria</p>
+                    <p class="subtitulo">Gastos por categoria no período</p>
                     <div class="area-grafico">
                         <canvas id="graficoGastos"></canvas>
                     </div>
                 </div>
 
                 <div class="cartao">
-                    <h2>Entradas x Saídas</h2>
-                    <p class="subtitulo">Comparativo dos últimos 6 meses</p>
+                    <h2>Evolução mês a mês</h2>
+                    <p class="subtitulo">Entrou, saiu e sobrou nos últimos 6 meses</p>
                     <div class="area-grafico">
                         <canvas id="graficoEntradasSaidas"></canvas>
                     </div>
@@ -110,7 +116,7 @@
 
                 <div class="cartao">
                     <h2>Suas metas</h2>
-                    <p class="subtitulo" style="margin-bottom: 18px;">Acompanhe seu progresso</p>
+                    <p class="subtitulo" style="margin-bottom: 18px;">Progresso até hoje, sem depender do período</p>
                     <div id="listaMetasPainel"></div>
                     <p class="vazio" id="vazioMetasPainel">Você ainda não criou metas.</p>
                     <a href="/dashboard/metas.html">Ver todas →</a>
@@ -124,6 +130,7 @@
         document.getElementById("nome-usuario").innerHTML = sessionStorage.NOME_USUARIO;
     </script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/js/util.js"></script>
     <script src="/js/sessao.js"></script>
     <script src="/js/painel.js"></script>
 </body>
